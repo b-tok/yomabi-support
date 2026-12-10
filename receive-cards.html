@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yomabi - Receive Cards from PC</title>
+    <title>Yomabi - Cards from PC</title>
     <meta name="description" content="How to send flashcards from Yomitan and asbplayer on your computer to Yomabi on your Android phone.">
     <style>
         :root {
@@ -255,14 +255,14 @@
         <a class="back" href="index.html">&larr; Yomabi Support</a>
 
         <header>
-            <h1>Receive cards from PC</h1>
+            <h1>Cards from PC</h1>
             <p>Send flashcards from Yomitan and asbplayer on your computer straight to Yomabi on your Android phone</p>
         </header>
 
         <section>
             <p>
                 Yomitan and asbplayer normally send their cards to Anki through a helper called
-                AnkiConnect. While <strong>Receive cards from PC</strong> is switched on, Yomabi answers
+                AnkiConnect. While <strong>Receive cards</strong> is on in <strong>Cards from PC</strong>, Yomabi answers
                 in AnkiConnect's place, over your home Wi-Fi. You change one address in each tool, and
                 your cards land in a Yomabi deck, complete with the sentence, a screenshot of the scene
                 and the audio of the line. Anki isn't needed anywhere.
@@ -301,7 +301,7 @@
 
         <h2 id="yomabi">Step 1: Switch it on in Yomabi</h2>
         <ol>
-            <li>In Yomabi, open <strong>Settings &rarr; Anki Integration &rarr; Receive cards from PC</strong>.</li>
+            <li>In Yomabi, open <strong>Settings &rarr; Anki Integration &rarr; Cards from PC</strong>.</li>
             <li>Turn on the <strong>Receive cards</strong> switch. On Android 13 and newer, Yomabi asks to show notifications: tap <strong>Allow</strong>. Yomabi needs notifications to tell you about drafts and when receiving stops.</li>
             <li>
                 The screen now shows the <strong>Address for Yomitan and asbplayer</strong>, for example
@@ -311,7 +311,7 @@
             </li>
         </ol>
         <figure>
-            <a href="images/receive-cards/yomabi-receive-on.webp"><img src="images/receive-cards/yomabi-receive-on.webp" width="360" height="564" alt="Yomabi's Receive cards from PC screen with Receive cards switched on: the address http://192.168.1.23:8765, its port 8765 in a box at the end, with a Copy button, and under Status, Yomitan and asbplayer both Connected" loading="lazy"></a>
+            <a href="images/receive-cards/yomabi-receive-on.webp"><img src="images/receive-cards/yomabi-receive-on.webp" width="360" height="572" alt="Yomabi's Cards from PC screen with Receive cards switched on: the address http://192.168.1.23:8765, its port 8765 in the Port field at the end, with a Copy button, and under Status, Yomitan and asbplayer both Connected" loading="lazy"></a>
             <figcaption>Receive cards switched on, with both tools already connected. The address is an example; your phone shows its own.</figcaption>
         </figure>
         <p>
@@ -440,8 +440,7 @@
         <ol>
             <li>
                 <strong>On the phone:</strong> switch receiving on. After the first time, Settings
-                &rarr; Anki Integration has a switch right next to <strong>Receive cards from
-                PC</strong>. A &ldquo;Receiving cards from PC&rdquo; notification shows while it runs.
+                &rarr; Anki Integration has a switch right next to <strong>Cards from PC</strong>. A &ldquo;Receiving cards from PC&rdquo; notification shows while it runs.
                 You can lock the phone and put it away.
             </li>
             <li>
@@ -484,7 +483,7 @@
                 edit each draft, then tap <strong>Create Card</strong> (or <strong>Discard
                 draft</strong>). Or tap <strong>Save all</strong> to save every draft as it is.
                 <strong>Swiping the notification away deletes the drafts.</strong> Drafts also wait
-                under <strong>Cards added</strong> on the Receive cards from PC screen, with a
+                under <strong>Cards added</strong> on the Cards from PC screen, with a
                 <strong>Save all drafts</strong> button.
             </li>
         </ul>
@@ -540,7 +539,7 @@
         <p>
             The number at the end of the address (<code>:8765</code>) is the port. It's the same one
             AnkiConnect uses, so normally only the first part of the address changes. On Yomabi's
-            Receive cards from PC screen the port is the box at the end of the address: tap it and type
+            Cards from PC screen the port is the Port field at the end of the address: tap it and type
             a number from 1024 to 65535 (it shows while receiving is on). If
             another app on the phone already uses the port, Yomabi takes the next free one and tells
             you. Either way, put the new address into both tools.
@@ -552,7 +551,7 @@
             only from tools that know a key. At home you don't need it.
         </p>
         <ol>
-            <li>On Yomabi's Receive cards from PC screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Yomabi makes a random key; you can change it.</li>
+            <li>On Yomabi's Cards from PC screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Yomabi makes a random key; you can change it.</li>
             <li>
                 <strong>Yomitan:</strong> turn on <strong>Advanced</strong> at the bottom of the settings
                 menu. Under <strong>Anki</strong>, enter the key in <strong>API key</strong>.
@@ -566,7 +565,7 @@
         <p>If a tool's row under <strong>Status</strong> says <strong>Wrong or missing key</strong>, the key
         in that tool doesn't match the one in Yomabi. Copy it again from Yomabi.</p>
         <figure>
-            <a href="images/receive-cards/yomabi-key.webp"><img src="images/receive-cards/yomabi-key.webp" width="360" height="244" alt="Yomabi, Receive cards from PC, Advanced (Key for shared Wi-Fi) unfolded: Require a key switched on, the Key field with k7pr-m4xa-t9we and a copy button, and the note: Enter it as the API key in Yomitan and in asbplayer" loading="lazy"></a>
+            <a href="images/receive-cards/yomabi-key.webp"><img src="images/receive-cards/yomabi-key.webp" width="360" height="244" alt="Yomabi, Cards from PC, Advanced (Key for shared Wi-Fi) unfolded: Require a key switched on, the Key field with k7pr-m4xa-t9we and a copy button, and the note: Enter it as the API key in Yomitan and in asbplayer" loading="lazy"></a>
             <figcaption>Yomabi: Advanced &rarr; Require a key. Your key is different; the button at the end of the field copies it.</figcaption>
         </figure>
         <figure>
@@ -581,7 +580,7 @@
         <h3 id="battery">Battery settings (Xiaomi, Samsung and others)</h3>
         <p>
             If receiving stops while the phone is locked, let Yomabi run in the background without
-            limits. On Yomabi's Receive cards from PC screen, tap <strong>Battery use</strong> and choose
+            limits. On Yomabi's Cards from PC screen, tap <strong>Battery use</strong> and choose
             <strong>App battery usage &rarr; Unrestricted</strong>. Some brands add their own limits:
         </p>
         <ul>
