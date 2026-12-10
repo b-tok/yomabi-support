@@ -15,7 +15,6 @@
             --card-bg: #f9fafb;
             --heading: #111827;
             --code-bg: #f3f4f6;
-            --warn-border: #f59e0b;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -28,7 +27,6 @@
                 --card-bg: #1f2937;
                 --heading: #f9fafb;
                 --code-bg: #1f2937;
-                --warn-border: #d97706;
             }
         }
 
@@ -108,11 +106,16 @@
 
         li {
             margin-bottom: 6px;
+            scroll-margin-top: 16px;
         }
 
         li > ul, li > ol {
             margin-top: 6px;
             margin-bottom: 0;
+        }
+
+        .ts > li {
+            margin-bottom: 14px;
         }
 
         a {
@@ -141,24 +144,6 @@
 
         kbd {
             white-space: nowrap;
-        }
-
-        .info-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin: 16px 0;
-        }
-
-        .info-box.warn {
-            border-left: 4px solid var(--warn-border);
-        }
-
-        .info-box p:last-child,
-        .info-box ul:last-child,
-        .info-box ol:last-child {
-            margin-bottom: 0;
         }
 
         .toc {
@@ -240,7 +225,7 @@
                 font-size: 1.65rem;
             }
 
-            .info-box, .toc {
+            .toc {
                 padding: 14px 16px;
             }
 
@@ -259,22 +244,13 @@
             <p>Send flashcards from Yomitan and asbplayer on your computer straight to Yomabi on your Android phone</p>
         </header>
 
-        <section>
-            <p>
-                Yomitan and asbplayer normally send their cards to Anki through a helper called
-                AnkiConnect. While <strong>Receive cards</strong> is on in <strong>Cards from PC</strong>, Yomabi answers
-                in AnkiConnect's place, over your home Wi-Fi. You change one address in each tool, and
-                your cards land in a Yomabi deck, complete with the sentence, a screenshot of the scene
-                and the audio of the line. Anki isn't needed anywhere.
-            </p>
-            <p>
-                New to this? <strong>Yomitan</strong> is a pop-up dictionary for your browser: hold
-                <kbd>Shift</kbd> over a Japanese word and click the add button to make a card.
-                <strong>asbplayer</strong> shows subtitles over videos and adds the subtitle line, a
-                screenshot and the audio clip to that card. Together this is often called
-                <em>sentence mining</em>.
-            </p>
-        </section>
+        <p>
+            New to this? <strong>Yomitan</strong> is a pop-up dictionary for your browser: hold
+            <kbd>Shift</kbd> over a Japanese word and click the add button to make a card.
+            <strong>asbplayer</strong> shows subtitles over videos and adds the subtitle line, a
+            screenshot and the audio clip to that card. Together this is often called
+            <em>sentence mining</em>.
+        </p>
 
         <nav class="toc" aria-label="Contents">
             <p>On this page</p>
@@ -283,7 +259,7 @@
                 <li><a href="#yomabi">Step 1: Switch it on in Yomabi</a></li>
                 <li><a href="#yomitan">Step 2: Set up Yomitan</a></li>
                 <li><a href="#asbplayer">Step 3: Set up asbplayer</a></li>
-                <li><a href="#using-it">Using it</a></li>
+                <li><a href="#using-it">Making cards</a></li>
                 <li><a href="#good-to-know">Good to know</a></li>
                 <li><a href="#troubleshooting">Troubleshooting</a></li>
             </ul>
@@ -291,418 +267,252 @@
 
         <h2 id="what-you-need">What you need</h2>
         <ul>
-            <li><strong>Yomabi on an Android phone.</strong> This feature isn't available on iPhone.</li>
-            <li><strong>The phone and the PC on the same Wi-Fi.</strong> Guest networks usually don't work (see <a href="#ts-wifi">Troubleshooting</a>).</li>
-            <li><strong>Yomitan and/or asbplayer</strong> as browser extensions in <strong>Chrome or Firefox</strong>. You can use just one of them.</li>
+            <li><strong>Yomabi on an Android phone.</strong> This feature isn't available on iPhone yet.</li>
+            <li><strong>The phone and the PC on the same Wi-Fi.</strong> A guest Wi-Fi usually doesn't work.</li>
+            <li>
+                <strong>Chrome, Brave or Edge on the PC.</strong> asbplayer isn't supported in Firefox.
+                Yomitan works in Firefox too, but it's simplest to use one of these browsers for both
+                tools.
+            </li>
+            <li>
+                <strong>Yomitan, ready to use:</strong> installed, with at least one dictionary imported
+                and switched on. Follow Yomitan's
+                <a href="https://yomitan.wiki/getting-started/" target="_blank" rel="noopener">Getting started</a> guide.
+            </li>
+            <li>
+                <strong>asbplayer, installed.</strong> See asbplayer's
+                <a href="https://docs.asbplayer.dev/docs/intro" target="_blank" rel="noopener">introduction</a> and
+                <a href="https://docs.asbplayer.dev/docs/getting-started/loading-subtitles" target="_blank" rel="noopener">Loading subtitles</a>.
+            </li>
         </ul>
         <p>
-            You set this up once. Afterwards you only switch receiving on in Yomabi when you sit down to watch.
+            You can also use just one of the two. You set this up once. Afterwards you only switch
+            receiving on in Yomabi when you sit down at your PC to watch or read Japanese.
         </p>
 
         <h2 id="yomabi">Step 1: Switch it on in Yomabi</h2>
         <ol>
             <li>In Yomabi, open <strong>Settings &rarr; Anki Integration &rarr; Cards from PC</strong>.</li>
-            <li>Turn on the <strong>Receive cards</strong> switch. On Android 13 and newer, Yomabi asks to show notifications: tap <strong>Allow</strong>. Yomabi needs notifications to tell you about drafts and when receiving stops.</li>
+            <li>Turn on <strong>Receive cards</strong>. If Yomabi asks to show notifications, tap <strong>Allow</strong>.</li>
             <li>
-                The screen now shows the <strong>Address for Yomitan and asbplayer</strong>, for example
-                <code>http://192.168.1.23:8765</code>. Yours will be different. You'll type it into
-                both tools on your PC in the next steps (or tap <strong>Copy</strong> and send it to
-                yourself).
+                Under <strong>Address for Yomitan and asbplayer</strong> you see an address like
+                <code>http://192.168.1.23:8765</code>. You'll type it into both tools on your PC (or tap
+                <strong>Copy</strong> and send it to yourself).
+            </li>
+            <li>
+                Keep this screen open. Under <strong>Status</strong>, each tool changes from
+                &ldquo;Waiting&hellip;&rdquo; to <strong>Connected</strong> once it reaches the phone.
             </li>
         </ol>
         <figure>
             <a href="images/receive-cards/yomabi-receive-on.webp"><img src="images/receive-cards/yomabi-receive-on.webp" width="360" height="572" alt="Yomabi's Cards from PC screen with Receive cards switched on: the address http://192.168.1.23:8765, its port 8765 in the Port field at the end, with a Copy button, and under Status, Yomitan and asbplayer both Connected" loading="lazy"></a>
-            <figcaption>Receive cards switched on, with both tools already connected. The address is an example; your phone shows its own.</figcaption>
         </figure>
-        <p>
-            Keep this screen open while you set up the PC: under <strong>Status</strong>, Yomitan and
-            asbplayer change from &ldquo;Waiting&hellip;&rdquo; to <strong>Connected</strong> as soon
-            as each one reaches the phone.
-        </p>
 
         <h2 id="yomitan">Step 2: Set up Yomitan</h2>
         <ol>
-            <li>
-                Click the Yomitan icon in your browser's toolbar and open its <strong>Settings</strong>.
-                In Firefox, make sure the settings open in a new tab; see the note below.
-            </li>
-            <li>Scroll to <strong>Anki</strong> and turn on <strong>Enable Anki integration</strong>.</li>
-            <li>
-                In <strong>AnkiConnect server address</strong>, replace <code>http://127.0.0.1:8765</code>
-                with the address Yomabi shows.
-            </li>
-            <li>
-                <strong>Reload the settings page</strong> (<kbd>F5</kbd>). Yomitan only reads the new
-                address at certain moments, so before the reload it may still say
-                &ldquo;Anki connection failure.&rdquo; After the reload it should say
-                <strong>Connection status: Connected</strong>.
-            </li>
+            <li>Click the Yomitan icon in the browser toolbar and open its <strong>Settings</strong>.</li>
+            <li>In Yomitan's settings, go to the section called <strong>Anki</strong> and turn on <strong>Enable Anki integration</strong>.</li>
+            <li>In <strong>AnkiConnect server address</strong>, replace <code>http://127.0.0.1:8765</code> with the address from Yomabi.</li>
+            <li>Reload the page (<kbd>F5</kbd>). It should now say <strong>Connection status: Connected</strong>.</li>
         </ol>
         <figure>
             <a href="images/receive-cards/yomitan-anki.webp"><img src="images/receive-cards/yomitan-anki.webp" width="688" height="342" alt="Yomitan settings, Anki section: Enable Anki integration is on, Connection status: Connected, AnkiConnect server address http://192.168.1.23:8765" loading="lazy"></a>
-            <figcaption>Yomitan &rarr; Settings &rarr; Anki. The address is an example; use the one Yomabi shows.</figcaption>
+            <figcaption>Yomitan's settings, section Anki.</figcaption>
         </figure>
         <ol start="5">
             <li>Click <strong>Configure Anki flashcards&hellip;</strong>. On the <strong>Expression</strong> tab:
                 <ul>
-                    <li><strong>Deck</strong>: pick a Yomabi deck. The list shows your Yomabi decks. For a new deck, create it in Yomabi first, then reload this page.</li>
+                    <li><strong>Deck</strong>: pick a Yomabi deck. For a new deck, create it in Yomabi first, then reload this page.</li>
                     <li><strong>Model</strong>: pick <strong>Yomabi</strong>.</li>
                 </ul>
             </li>
-            <li>
-                Yomitan fills in the fields by itself: Word, Reading, Meaning, Part of Speech, Pitch
-                Position, Sentence, Sentence Furigana and Word Audio. Leave <strong>Sentence
-                Audio</strong>, <strong>Picture</strong> and <strong>Notes</strong> empty. asbplayer fills
-                in the first two.
-            </li>
+            <li>Yomitan fills in the fields by itself. Leave the empty ones as they are.</li>
         </ol>
         <figure>
             <a href="images/receive-cards/yomitan-cards.webp"><img src="images/receive-cards/yomitan-cards.webp" width="700" height="675" alt="Yomitan's Anki Cards dialog, Expression tab: Deck Anime, Model Yomabi, and the fields filled in automatically" loading="lazy"></a>
-            <figcaption>&ldquo;Configure Anki flashcards&hellip;&rdquo; after picking a deck and the model &ldquo;Yomabi&rdquo;. Nothing to type here.</figcaption>
         </figure>
-        <ol start="7">
-            <li>
-                Make sure your dictionaries are switched on under <strong>Dictionaries</strong>.
-                Yomitan switches newly imported dictionaries <strong>off</strong>.
-            </li>
-        </ol>
-        <div class="info-box">
-            <p><strong>Notes for Yomitan</strong></p>
-            <ul>
-                <li>
-                    <strong>Firefox:</strong> open Yomitan's settings in a <strong>new tab</strong>, not in
-                    a tab that was showing a website before. In such a tab Firefox may ask about local
-                    network access; in a new tab it doesn't.
-                </li>
-                <li>
-                    You may see a second, greyed-out add button (&ldquo;Add Reading note&rdquo;). That's
-                    Yomitan's unused &ldquo;Reading&rdquo; card type, the same as with Anki. Ignore it.
-                </li>
-                <li>
-                    <strong>Duplicates:</strong> if a word is already in Yomabi (in any deck, including
-                    cards you made on the phone), Yomitan shows its book icon and still offers to add
-                    a duplicate. To change this, turn on <strong>Advanced</strong> at the bottom of
-                    the settings menu. Then <strong>Anki</strong> shows <strong>When a duplicate is
-                    detected</strong> and <strong>Duplicate card scope</strong>.
-                </li>
-                <li><strong>Card tags</strong> (default &ldquo;yomitan&rdquo;) are saved with the card in Yomabi. Change them if you like.</li>
-            </ul>
-        </div>
+        <p>
+            More help: Yomitan's own guide,
+            <a href="https://yomitan.wiki/anki/#flashcard-configuration" target="_blank" rel="noopener">Flashcard configuration</a>.
+        </p>
 
         <h2 id="asbplayer">Step 3: Set up asbplayer</h2>
         <ol>
+            <li>Click the asbplayer icon in the browser toolbar to open its settings, and open the tab called <strong>ANKI</strong>.</li>
             <li>
-                Click the asbplayer icon in your browser's toolbar to open its settings, and choose the
-                <strong>ANKI</strong> tab. (In Firefox, the first click may ask for permission to
-                access websites. asbplayer needs it, so allow it and click the icon again.)
+                In <strong>Anki Connect URL</strong>, replace <code>http://127.0.0.1:8765</code> with the
+                address from Yomabi. Then click <strong>&#8635;</strong> at the end of the field.
             </li>
             <li>
-                In <strong>Anki Connect URL</strong>, replace <code>http://127.0.0.1:8765</code> with
-                the address Yomabi shows, then click <strong>&#8635;</strong> (refresh) at the end of the
-                field. If &ldquo;Failed to fetch&rdquo; appears in red under the field, asbplayer can't
-                reach the phone (see <a href="#ts-failed">Troubleshooting</a>).
+                <strong>Deck</strong>: pick <strong>the same deck as in Yomitan</strong>. Otherwise your
+                words and their sentences end up in different decks.
             </li>
-            <li><strong>Deck</strong>: open the &#9662; menu and pick a Yomabi deck (usually the same one as in Yomitan).</li>
             <li><strong>Note Type</strong>: pick <strong>Yomabi</strong>.</li>
-            <li>Set the fields from their &#9662; menus:
+            <li>Pick the fields from their &#9662; menus:
                 <ul>
                     <li><strong>Sentence Field (all tracks)</strong> &rarr; <strong>Sentence</strong></li>
-                    <li><strong>Definition Field</strong> &rarr; <strong>Meaning</strong> (recommended, so cards made with asbplayer alone keep the meaning you type)</li>
+                    <li><strong>Definition Field</strong> &rarr; <strong>Meaning</strong></li>
                     <li><strong>Word Field</strong> &rarr; <strong>Word</strong></li>
                     <li><strong>Audio Field</strong> &rarr; <strong>Sentence Audio</strong></li>
                     <li><strong>Image Field</strong> &rarr; <strong>Picture</strong></li>
                 </ul>
-                Leave Source Field, URL Field and the Subtitle Track fields empty.
+                Leave the other fields empty.
             </li>
-            <li>Leave <strong>Refresh Anki Card Browser after updating cards</strong> off. It does nothing with Yomabi.</li>
         </ol>
         <figure>
             <a href="images/receive-cards/asbplayer-anki.webp"><img src="images/receive-cards/asbplayer-anki.webp" width="660" height="795" alt="asbplayer settings, ANKI tab: Anki Connect URL http://192.168.1.23:8765, refresh switch off, Deck Anime, Note Type Yomabi, Sentence Field Sentence, Definition Field Meaning, Word Field Word, Audio Field Sentence Audio, Image Field Picture" loading="lazy"></a>
-            <figcaption>asbplayer &rarr; settings &rarr; ANKI, filled in. The address is an example.</figcaption>
+            <figcaption>asbplayer's settings, tab ANKI.</figcaption>
         </figure>
-        <ol start="7">
-            <li>Optional: <strong>Tags</strong> (a comma-separated list) are saved with the card too.</li>
-            <li>
-                In the <strong>STREAMING VIDEO</strong> tab, keep <strong>Capture format</strong> on
-                <strong>Screenshot</strong>. &ldquo;Animated WebP&rdquo; also works, but Yomabi shows it
-                as a still picture.
-            </li>
-        </ol>
-        <div class="info-box warn">
-            <p>
-                <strong>Leave word colouring off for now.</strong> asbplayer's &ldquo;Colorize subtitles
-                based on known words&rdquo; (in the ANNOTATION tab) doesn't work with Yomabi yet. If
-                it's on, asbplayer shows the error &ldquo;Anki changed during status build&rdquo;.
-            </p>
-        </div>
+        <p>
+            More help: asbplayer's own guide,
+            <a href="https://docs.asbplayer.dev/docs/getting-started/mining-subtitles#configure-asbplayer" target="_blank" rel="noopener">Configure asbplayer</a>.
+        </p>
 
-        <h2 id="using-it">Using it</h2>
+        <h2 id="using-it">Making cards</h2>
         <ol>
             <li>
-                <strong>On the phone:</strong> switch receiving on. After the first time, Settings
-                &rarr; Anki Integration has a switch right next to <strong>Cards from PC</strong>. A &ldquo;Receiving cards from PC&rdquo; notification shows while it runs.
-                You can lock the phone and put it away.
+                <strong>Phone:</strong> switch receiving on. After the first time, there's a switch right
+                next to <strong>Cards from PC</strong> in Settings &rarr; Anki Integration. You can lock
+                the phone and put it away.
             </li>
             <li>
-                <strong>Watch with asbplayer.</strong> On a site without subtitles of its own, drag
-                the subtitle file (for example a <code>.srt</code>) onto the video. For video files on
-                your PC, use the asbplayer website (see below).
+                <strong>PC:</strong> play a video with Japanese subtitles in asbplayer. For video files
+                on your PC, use the asbplayer website,
+                <a href="https://app.asbplayer.dev/" target="_blank" rel="noopener">app.asbplayer.dev</a>.
             </li>
             <li>
                 <strong>Yomitan:</strong> hold <kbd>Shift</kbd> over a word and click the green add
-                button. The card is saved in Yomabi with the word, reading, meaning, pitch accent,
-                the sentence and the word's audio.
+                button. The card is saved in Yomabi with the word, reading, meaning, pitch accent and
+                sentence. Yomitan sends the word's audio if you've set up audio in Yomitan.
             </li>
         </ol>
         <figure>
             <a href="images/receive-cards/yomitan-popup-add.webp"><img src="images/receive-cards/yomitan-popup-add.webp" width="404" height="254" alt="Yomitan pop-up for 映画 (えいが, movie) over a subtitle, with the green add button at the top right" loading="lazy"></a>
-            <figcaption>Yomitan's pop-up over asbplayer's subtitles. The green button (top right) adds the card.</figcaption>
+            <figcaption>The green button (top right) adds the card.</figcaption>
         </figure>
         <ol start="4">
             <li>
-                <strong>asbplayer:</strong> press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (also
-                <kbd>Ctrl</kbd> on a Mac). asbplayer replays the line to record it, which takes a few
-                seconds, then opens its <strong>Anki Export</strong> dialog. Click <strong>Update Last
-                Card</strong>: the subtitle line, a screenshot and the audio clip are added to the card you just
-                made with Yomitan.
+                <strong>asbplayer:</strong> press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (Ctrl on
+                a Mac too). After a few seconds the <strong>Anki Export</strong> dialog opens. Click
+                <strong>Update Last Card</strong>: the line, a screenshot and the audio clip are added
+                to the card you just made.
             </li>
         </ol>
         <figure>
             <a href="images/receive-cards/asbplayer-dialog.webp"><img src="images/receive-cards/asbplayer-dialog.webp" width="592" height="464" alt="asbplayer's Anki Export dialog with Sentence, Definition, Word, Audio and Image, and the buttons Open in Anki, Update Last Card and Export" loading="lazy"></a>
-            <figcaption>asbplayer's Anki Export dialog (a few rows cut out at the dashed line).</figcaption>
+            <figcaption>asbplayer's Anki Export dialog (some rows cut out).</figcaption>
         </figure>
         <p>The dialog's other buttons:</p>
         <ul>
+            <li><strong>Export</strong>: a new card from asbplayer alone, with the line, screenshot and audio, plus any word and meaning you type in.</li>
             <li>
-                <strong>Export</strong> makes a new card from asbplayer alone: the line, screenshot and
-                audio, plus the word and meaning if you type them into the dialog.
-            </li>
-            <li>
-                <strong>Open in Anki</strong> sends the card as a <strong>draft</strong> instead. Your
-                phone buzzes with &ldquo;1 draft waiting&rdquo;. Tap the notification to check and
-                edit each draft, then tap <strong>Create Card</strong> (or <strong>Discard
-                draft</strong>). Or tap <strong>Save all</strong> to save every draft as it is.
-                <strong>Swiping the notification away deletes the drafts.</strong> Drafts also wait
-                under <strong>Cards added</strong> on the Cards from PC screen, with a
-                <strong>Save all drafts</strong> button.
+                <strong>Open in Anki</strong>: sends a draft to the phone. Tap the notification to check
+                each draft and tap <strong>Create Card</strong>, or tap <strong>Save all</strong>.
+                Swiping the notification away deletes the drafts.
             </li>
         </ul>
         <figure>
             <a href="images/receive-cards/yomabi-drafts-notification.webp"><img src="images/receive-cards/yomabi-drafts-notification.webp" width="350" height="357" alt="Yomabi notification: 2 drafts waiting · 明日. From asbplayer. Tap to edit. Swipe away to delete them. Below it the latest draft's screenshot with the subtitle 明日は雨が降るらしい。 and a Save all button" loading="lazy"></a>
-            <figcaption>The drafts notification, opened. It shows the latest draft's screenshot. Some phones write Save all in capitals.</figcaption>
+            <figcaption>The drafts notification, opened.</figcaption>
         </figure>
-        <ul>
-            <li>
-                Yomitan's <strong>book icon</strong> (&ldquo;View added note&rdquo;) can't open a window
-                on the PC. Instead, the phone shows &ldquo;Tap to open &hellip;&rdquo;, which opens the
-                card in Yomabi.
-            </li>
-            <li>
-                Your new cards are in the Yomabi deck you picked. Reviews show the screenshot, play
-                the sentence audio and highlight the word in the sentence.
-            </li>
-            <li>
-                <strong>Video files with the asbplayer website</strong> (app.asbplayer.dev): Chrome
-                asks once whether the site may access your local network. Click
-                <strong>Allow</strong>. In Firefox, the website can't reach the phone; see
-                <a href="#ts-firefox-website">Troubleshooting</a>.
-            </li>
-        </ul>
 
         <h2 id="good-to-know">Good to know</h2>
-
-        <h3>Switching off, and when it stops by itself</h3>
         <ul>
-            <li>Switch receiving off when you're done: tap <strong>Stop</strong> in the notification, or use the switch in Yomabi.</li>
-            <li>To save battery, it turns itself off after <strong>2 hours without use</strong> (no lookups or cards from Yomitan or asbplayer) and shows &ldquo;Stopped after 2 hours without use&rdquo;. Tap the notification to continue.</li>
             <li>
-                <strong>Android 15 and newer</strong> allow this kind of background work for
-                <strong>6 hours</strong>. Yomabi then stops and shows &ldquo;Stopped after 6
-                hours&rdquo;. Tap the notification to continue: opening Yomabi gives it another 6
-                hours.
+                <strong>Switching off:</strong> tap <strong>Stop</strong> in the notification, or use the
+                switch in Yomabi. Receiving also stops by itself after 2 hours without use, and on
+                Android 15 and newer after 6 hours. Tap the notification to continue.
             </li>
+            <li id="address-changes">
+                <strong>The address can change</strong>, for example after your router restarts. Yomabi
+                tells you; type the new address into both tools. To keep it the same, look for
+                <strong>DHCP reservation</strong> in your router's settings.
+            </li>
+            <li>
+                <strong>Yomitan's book icon</strong> doesn't open anything on the PC. The phone shows
+                &ldquo;Tap to open &hellip;&rdquo; instead, which opens the card in Yomabi.
+            </li>
+            <li>
+                <strong>Duplicates:</strong> Yomitan marks words that are already in Yomabi. Its
+                duplicate options show in its section called Anki once you turn on
+                <strong>Advanced</strong> at the bottom of Yomitan's settings menu.
+            </li>
+            <li>A second, greyed-out add button in Yomitan (&ldquo;Add Reading note&rdquo;) can be ignored.</li>
         </ul>
 
-        <h3 id="address-changes">The address can change</h3>
+        <h3 id="key">Optional: a key for shared Wi-Fi</h3>
         <p>
-            Your router gives the phone its address, and it may give it a different one later, for
-            example after a restart or a few days away. Yomabi then says the address is new. Type the
-            new address into both Yomitan and asbplayer. Until then they can't reach the phone.
-        </p>
-        <p>
-            Tip: most routers can always give the phone the same address. Look for
-            <strong>DHCP reservation</strong> (sometimes &ldquo;static lease&rdquo; or &ldquo;fixed IP
-            address&rdquo;) in your router's settings.
-        </p>
-
-        <h3 id="port">The port</h3>
-        <p>
-            The number at the end of the address (<code>:8765</code>) is the port. It's the same one
-            AnkiConnect uses, so normally only the first part of the address changes. On Yomabi's
-            Cards from PC screen the port is the Port field at the end of the address: tap it and type
-            a number from 1024 to 65535 (it shows while receiving is on). If
-            another app on the phone already uses the port, Yomabi takes the next free one and tells
-            you. Either way, put the new address into both tools.
-        </p>
-
-        <h3 id="key">Optional key for shared Wi-Fi</h3>
-        <p>
-            On a Wi-Fi you share with strangers (a dorm, an office), you can make Yomabi accept cards
-            only from tools that know a key. At home you don't need it.
+            On a Wi-Fi you share with strangers (a dorm, an office), Yomabi can accept cards only from
+            tools that know a key. At home you don't need it.
         </p>
         <ol>
-            <li>On Yomabi's Cards from PC screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Yomabi makes a random key; you can change it.</li>
+            <li><strong>Yomabi:</strong> on the Cards from PC screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Copy the key.</li>
             <li>
                 <strong>Yomitan:</strong> turn on <strong>Advanced</strong> at the bottom of the settings
-                menu. Under <strong>Anki</strong>, enter the key in <strong>API key</strong>.
+                menu. In the section called Anki, enter the key in <strong>API key</strong>.
             </li>
             <li>
                 <strong>asbplayer:</strong> on the ANKI tab, click <strong>&#8635;</strong> next to the
-                address. An <strong>Anki Connect API Key</strong> field appears under it; enter the key
-                there and click &#8635; again.
+                address. Enter the key in the <strong>Anki Connect API Key</strong> field that appears,
+                then click &#8635; again.
             </li>
         </ol>
-        <p>If a tool's row under <strong>Status</strong> says <strong>Wrong or missing key</strong>, the key
-        in that tool doesn't match the one in Yomabi. Copy it again from Yomabi.</p>
+        <p>If Status in Yomabi says <strong>Wrong or missing key</strong> for a tool, copy the key from Yomabi into that tool again.</p>
         <figure>
             <a href="images/receive-cards/yomabi-key.webp"><img src="images/receive-cards/yomabi-key.webp" width="360" height="244" alt="Yomabi, Cards from PC, Advanced (Key for shared Wi-Fi) unfolded: Require a key switched on, the Key field with k7pr-m4xa-t9we and a copy button, and the note: Enter it as the API key in Yomitan and in asbplayer" loading="lazy"></a>
-            <figcaption>Yomabi: Advanced &rarr; Require a key. Your key is different; the button at the end of the field copies it.</figcaption>
+            <figcaption>Yomabi: Advanced &rarr; Require a key.</figcaption>
         </figure>
         <figure>
             <a href="images/receive-cards/yomitan-api-key.webp"><img src="images/receive-cards/yomitan-api-key.webp" width="680" height="194" alt="Yomitan settings, Anki section with Advanced on: the API key field below AnkiConnect server address and Card tags" loading="lazy"></a>
-            <figcaption>Yomitan: the API key field (only shown with Advanced on).</figcaption>
+            <figcaption>Yomitan: API key.</figcaption>
         </figure>
         <figure>
             <a href="images/receive-cards/asbplayer-api-key.webp"><img src="images/receive-cards/asbplayer-api-key.webp" width="660" height="178" alt="asbplayer settings, ANKI tab: the Anki Connect API Key field under the Anki Connect URL" loading="lazy"></a>
-            <figcaption>asbplayer: the Anki Connect API Key field appears once Yomabi asks for a key.</figcaption>
+            <figcaption>asbplayer: Anki Connect API Key.</figcaption>
         </figure>
 
-        <h3 id="battery">Battery settings (Xiaomi, Samsung and others)</h3>
-        <p>
-            If receiving stops while the phone is locked, let Yomabi run in the background without
-            limits. On Yomabi's Cards from PC screen, tap <strong>Battery use</strong> and choose
-            <strong>App battery usage &rarr; Unrestricted</strong>. Some brands add their own limits:
-        </p>
-        <ul>
-            <li>
-                <strong>Xiaomi, Redmi, POCO:</strong> Settings &rarr; Apps &rarr; Manage apps &rarr;
-                Yomabi &rarr; <strong>Battery saver &rarr; No restrictions</strong> (on newer phones:
-                Battery &rarr; No restrictions). Also turn on <strong>Autostart</strong> there.
-            </li>
-            <li>
-                <strong>Samsung:</strong> Settings &rarr; Apps &rarr; Yomabi &rarr; Battery &rarr;
-                <strong>Unrestricted</strong>. Also check Settings &rarr; Battery &rarr; Background usage
-                limits: Yomabi must not be in &ldquo;Sleeping apps&rdquo; or &ldquo;Deep sleeping
-                apps&rdquo;.
-            </li>
-            <li>
-                Other brands: <a href="https://dontkillmyapp.com/" target="_blank" rel="noopener">dontkillmyapp.com</a>
-                has instructions for most phones.
-            </li>
-        </ul>
-
-        <h3>Differences from Anki</h3>
-        <ul>
-            <li>Meanings arrive as plain lines, one per sense, without dictionary labels, tags, example sentences or styling.</li>
-            <li>Nouns get no part of speech. Verbs and adjectives get Yomitan's short names, such as &ldquo;Godan verb&rdquo;.</li>
-            <li>The same word with the same sentence can't be added to the same deck twice. Yomitan then shows an error with &ldquo;duplicate&rdquo; in it.</li>
-            <li>Anki &ldquo;sync&rdquo; does nothing (for example Yomitan's &ldquo;Force Anki sync on adding card&rdquo;). There's no Anki to sync.</li>
-        </ul>
-
         <h2 id="troubleshooting">Troubleshooting</h2>
-
-        <h3 id="ts-failed">&ldquo;Failed to fetch&rdquo; in asbplayer, or &ldquo;Anki connection failure.&rdquo; in Yomitan</h3>
-        <p>
-            The tool can't reach the phone. Yomitan also hides its add buttons when this happens,
-            without an error. Check these in order:
-        </p>
-        <ol>
-            <li>Receiving is switched on in Yomabi.</li>
-            <li>The phone and the PC are on the same Wi-Fi (not mobile data, not a guest network).</li>
-            <li>The address is typed exactly as Yomabi shows it, including <code>http://</code> and the port, and it hasn't <a href="#address-changes">changed</a>.</li>
-            <li>Yomitan: you reloaded the settings page after changing the address. asbplayer: you clicked &#8635;.</li>
-            <li>
-                Quick test: open the address in a new browser tab on the PC. If the page says
-                &ldquo;Yomabi is receiving cards&rdquo;, the connection works and the problem is in
-                the tool's settings.
+        <ul class="ts">
+            <li id="ts-failed">
+                <strong>&ldquo;Failed to fetch&rdquo; in asbplayer, &ldquo;Anki connection failure.&rdquo;
+                in Yomitan, or Yomitan's add button is missing:</strong> the tool can't reach the phone.
+                Check that:
+                <ul>
+                    <li>receiving is on in Yomabi;</li>
+                    <li id="ts-wifi">the phone and the PC are on the same Wi-Fi (not a guest Wi-Fi, not mobile data);</li>
+                    <li>the address is exactly what Yomabi shows now, with <code>http://</code> and the port;</li>
+                    <li>you reloaded Yomitan's settings page, or clicked &#8635; in asbplayer;</li>
+                    <li>no VPN or firewall on the PC or the phone is blocking it (pause it to test).</li>
+                </ul>
+                Quick test: open the address in a browser tab on the PC. If it says &ldquo;Yomabi is
+                receiving cards&rdquo;, the connection works.
             </li>
-            <li>A VPN or firewall on the PC or the phone can block devices on the local network. Pause it to test.</li>
-        </ol>
-
-        <h3 id="ts-wifi">Guest Wi-Fi, or different networks</h3>
-        <p>
-            Guest networks (and some public or office Wi-Fi) stop devices from talking to each
-            other, so the PC can't reach the phone. Use your main Wi-Fi. Also check that both are
-            really on the same network: a PC connected by cable to a second router, for example,
-            may be on a network of its own.
-        </p>
-
-        <h3>The phone isn't on Wi-Fi</h3>
-        <p>
-            Yomabi shows no address and asks you to connect to the same Wi-Fi as your PC. Receiving
-            keeps running and the address appears once the phone joins a Wi-Fi.
-        </p>
-        <p>
-            <strong>Using the phone's own hotspot</strong> for the PC also works. If Yomabi can't
-            show the hotspot address, the phone's address is your PC's &ldquo;default gateway&rdquo;:
-            on Windows run <code>ipconfig</code> and look for <strong>Default Gateway</strong>; on a
-            Mac open System Settings &rarr; Wi-Fi &rarr; Details &rarr; TCP/IP &rarr;
-            <strong>Router</strong>. Use <code>http://</code> + that address + <code>:8765</code>.
-        </p>
-
-        <h3>&ldquo;Port 8765 is used by another app on this phone&rdquo;</h3>
-        <p>
-            Another app on the phone, often <strong>AnkiConnect Android</strong>, is already using the
-            port. Yomabi switches to the next free port, so its address changes (for example to
-            <code>&hellip;:8766</code>); put the new address into both tools. Or close the other app
-            and set the port back to 8765 in Yomabi.
-        </p>
-
-        <h3 id="ts-firefox-website">The asbplayer website doesn't work in Firefox</h3>
-        <p>
-            This is only about the asbplayer <strong>website</strong> (app.asbplayer.dev, for video
-            files on your PC). The asbplayer <strong>extension</strong> on streaming sites works in
-            Firefox. Firefox blocks the website from reaching the phone, because the website is
-            secure (https) and the phone's address isn't. Your options:
-        </p>
-        <ul>
-            <li><strong>Use Chrome</strong> for video files. Click <strong>Allow</strong> once when Chrome asks about the local network.</li>
+            <li><strong>The browser asks about access to devices on your local network:</strong> click <strong>Allow</strong>.</li>
+            <li><strong>Yomabi shows no address (&ldquo;Not on Wi-Fi&rdquo;):</strong> connect the phone to the same Wi-Fi as the PC.</li>
             <li>
-                <strong>Firefox settings:</strong> open <code>about:config</code>, search for
-                <code>dom.securecontext.allowlist</code> and set it to the phone's address without
-                <code>http://</code> and port, for example <code>192.168.1.23</code>. You have to
-                update it whenever the address changes. Newer Firefox versions also ask once to allow
-                local network access: click <strong>Allow</strong>.
+                <strong>&ldquo;Port 8765 is used by another app on this phone&rdquo;:</strong> Yomabi
+                moved to another port. Put the new address into both tools.
+            </li>
+            <li id="battery">
+                <strong>Receiving stops while the phone is locked, or &ldquo;Receiving stopped
+                unexpectedly&rdquo;:</strong> on Yomabi's Cards from PC screen, tap <strong>Battery
+                use</strong> and choose <strong>App battery usage &rarr; Unrestricted</strong>. Some
+                phones need more:
+                <ul>
+                    <li><strong>Xiaomi, Redmi, POCO:</strong> Settings &rarr; Apps &rarr; Manage apps &rarr; Yomabi &rarr; Battery saver &rarr; No restrictions (newer phones: Battery &rarr; No restrictions). Also turn on Autostart there.</li>
+                    <li><strong>Samsung:</strong> Settings &rarr; Apps &rarr; Yomabi &rarr; Battery &rarr; Unrestricted. Under Settings &rarr; Battery &rarr; Background usage limits, Yomabi must not be in &ldquo;Sleeping apps&rdquo; or &ldquo;Deep sleeping apps&rdquo;.</li>
+                    <li><strong>Other phones:</strong> see <a href="https://dontkillmyapp.com/" target="_blank" rel="noopener">dontkillmyapp.com</a>.</li>
+                </ul>
+            </li>
+            <li><strong>&ldquo;Could not find note to update&rdquo; (asbplayer):</strong> add the word with Yomitan first, or use Export.</li>
+            <li><strong>Yomitan shows an error with &ldquo;duplicate&rdquo;:</strong> this word with this sentence is already in the deck.</li>
+            <li>
+                <strong>&ldquo;Yomabi can't show drafts: notifications are off on the phone. Use
+                Export.&rdquo;:</strong> turn on Yomabi's notifications in Android's settings, or use Export.
             </li>
             <li>
-                <strong>Advanced, with a USB cable:</strong> with USB debugging on, run
-                <code>adb forward tcp:8765 tcp:8765</code> on the PC and use
-                <code>http://127.0.0.1:8765</code> as the address in asbplayer.
-            </li>
-        </ul>
-
-        <h3>&ldquo;Receiving stopped unexpectedly&rdquo;</h3>
-        <p>
-            Android closed Yomabi while it was receiving, usually to save battery (an update of
-            Google Play services can do it as well). Yomabi tells you the next time you open it.
-            Switch it on again. If it keeps happening, change the <a href="#battery">battery
-            settings</a>.
-        </p>
-
-        <h3>Other messages</h3>
-        <ul>
-            <li>
-                <strong>&ldquo;Could not find note to update&rdquo;</strong> (asbplayer): Update Last Card
-                found no card added today. Add the word with Yomitan first, or use Export.
-            </li>
-            <li>
-                <strong>&ldquo;Yomabi can't show drafts: notifications are off on the phone. Use Export.&rdquo;</strong>
-                (after Open in Anki): turn on notifications for Yomabi in Android's settings, or use
-                Export.
-            </li>
-            <li>
-                <strong>&ldquo;Anki changed during status build&rdquo;</strong> (asbplayer): turn off
-                &ldquo;Colorize subtitles based on known words&rdquo; in the ANNOTATION tab.
+                <strong>&ldquo;Anki changed during status build&rdquo; (asbplayer):</strong> turn off
+                &ldquo;Colorize subtitles based on known words&rdquo; in asbplayer's ANNOTATION tab.
             </li>
         </ul>
 
