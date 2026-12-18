@@ -271,9 +271,11 @@
             <li><strong>Yomabi on an Android phone.</strong> This feature isn't available on iPhone yet.</li>
             <li><strong>The phone and the PC on the same Wi-Fi.</strong> A guest Wi-Fi usually doesn't work.</li>
             <li>
-                <strong>Chrome, Brave or Edge on the PC.</strong> asbplayer isn't supported in Firefox.
-                Yomitan works in Firefox too, but it's simplest to use one of these browsers for both
-                tools.
+                <strong>Chrome, Brave, Edge or Firefox on the PC.</strong> In Firefox, install
+                <a href="https://addons.mozilla.org/firefox/addon/asbplayer-language-learning/" target="_blank" rel="noopener">asbplayer (Official)</a>.
+                Firefox's add-on site also lists an old copy called &ldquo;ASBPlayer: Learn with
+                Subs&rdquo;. It shows the same name once installed, stopped at version 1.9.1 and
+                can't reach the phone. In Firefox's add-ons page, the right one is version 1.15 or newer.
             </li>
             <li>
                 <strong>Yomitan, ready to use:</strong> installed, with at least one dictionary imported
@@ -284,6 +286,11 @@
                 <strong>asbplayer, installed.</strong> See asbplayer's
                 <a href="https://docs.asbplayer.dev/docs/intro" target="_blank" rel="noopener">introduction</a> and
                 <a href="https://docs.asbplayer.dev/docs/getting-started/loading-subtitles" target="_blank" rel="noopener">Loading subtitles</a>.
+            </li>
+            <li id="tested-with">
+                <strong>Tested with</strong> Yomitan 26.11.25 and asbplayer 1.24.0 in Chromium 147, and
+                Yomitan 26.11.25 and asbplayer 1.25.0 in Firefox 145 (December 2026). Newer versions
+                should work too; their labels may differ slightly from this page.
             </li>
         </ul>
         <p>
@@ -310,6 +317,10 @@
         </figure>
 
         <h2 id="yomitan">Step 2: Set up Yomitan</h2>
+        <p>
+            Already using Yomitan with Anki on your PC? Read
+            <a href="#yomitan-anki-users">these notes</a> first.
+        </p>
         <ol>
             <li>Click the Yomitan icon in the browser toolbar and open its <strong>Settings</strong>.</li>
             <li>In Yomitan's settings, go to the section called <strong>Anki</strong> and turn on <strong>Enable Anki integration</strong>.</li>
@@ -325,13 +336,40 @@
                 <ul>
                     <li><strong>Deck</strong>: pick a Yomabi deck. For a new deck, create it in Yomabi first, then reload this page.</li>
                     <li><strong>Model</strong>: pick <strong>Yomabi</strong>.</li>
+                    <li>Leave <strong>Name</strong>, <strong>Dictionary Type</strong> (<strong>Term</strong>) and <strong>Button</strong> as they are.</li>
                 </ul>
             </li>
             <li>Yomitan fills in the fields by itself. Leave the empty ones as they are.</li>
+            <li id="meaning-field">
+                <strong>Meaning</strong>: if you have more than one dictionary switched on, change
+                <code>{glossary}</code> to <code>{glossary-first-brief}</code>. Otherwise the card gets
+                the definitions of every dictionary, one after the other.
+            </li>
         </ol>
         <figure>
             <a href="images/receive-cards/yomitan-cards.webp"><img src="images/receive-cards/yomitan-cards.webp" width="700" height="675" alt="Yomitan's Anki Cards dialog, Expression tab: Deck Anime, Model Yomabi, and the fields filled in automatically" loading="lazy"></a>
         </figure>
+        <h3 id="yomitan-anki-users">Already using Yomitan with Anki on your PC?</h3>
+        <ul>
+            <li>
+                <strong>Keep your Anki setup in its own profile.</strong> Do this before step 1:
+                in Yomitan's settings, section <strong>Profile</strong>, click <strong>Configure
+                profiles&hellip;</strong>, open the &#8942; menu next to your profile and click
+                <strong>Duplicate</strong>. Name the copy &ldquo;Yomabi&rdquo; and select it with the
+                round button in front of it. Then follow the steps above in the copy. To make cards for
+                Anki again, select your old profile under <strong>Active profile</strong>.
+            </li>
+            <li>
+                <strong>Deck and Model have a red border:</strong> they still name your Anki deck and
+                note type, which Yomabi doesn't have. Pick a Yomabi deck and <strong>Yomabi</strong>.
+            </li>
+            <li id="other-card-tabs">
+                <strong>Other tabs</strong> next to Expression, such as <strong>Reading</strong> or
+                <strong>Kanji</strong>: if they still name your Anki note type, Yomitan's pop-up shows
+                &ldquo;Anki error: model was not found&rdquo;. On each of these tabs, pick
+                <strong>Yomabi</strong> as well, or click <strong>Delete Format</strong>.
+            </li>
+        </ul>
         <p>
             More help: Yomitan's own guide,
             <a href="https://yomitan.wiki/anki/#flashcard-configuration" target="_blank" rel="noopener">Flashcard configuration</a>.
@@ -380,6 +418,8 @@
                 <strong>PC:</strong> play a video with Japanese subtitles in asbplayer. For video files
                 on your PC, use the asbplayer website,
                 <a href="https://app.asbplayer.dev/" target="_blank" rel="noopener">app.asbplayer.dev</a>.
+                In Firefox, the website needs one setting first: see
+                <a href="#ts-website-firefox">&ldquo;NetworkError&rdquo; on the asbplayer website</a>.
             </li>
             <li>
                 <strong>Yomitan:</strong> hold <kbd>Shift</kbd> over a word and click the green add
@@ -475,18 +515,44 @@
         <h2 id="troubleshooting">Troubleshooting</h2>
         <ul class="ts">
             <li id="ts-failed">
-                <strong>&ldquo;Failed to fetch&rdquo; in asbplayer, &ldquo;Anki connection failure.&rdquo;
-                in Yomitan, or Yomitan's add button is missing:</strong> the tool can't reach the phone.
+                <strong>&ldquo;Failed to fetch&rdquo; or &ldquo;NetworkError when attempting to fetch
+                resource.&rdquo; in asbplayer, &ldquo;Anki connection failure.&rdquo; in Yomitan, or
+                Yomitan's add button is missing:</strong> the tool can't reach the phone.
                 Check that:
                 <ul>
                     <li>receiving is on in Yomabi;</li>
                     <li id="ts-wifi">the phone and the PC are on the same Wi-Fi (not a guest Wi-Fi, not mobile data);</li>
                     <li>the address is exactly what Yomabi shows now, with <code>http://</code> and the port;</li>
                     <li>you reloaded Yomitan's settings page, or clicked &#8635; in asbplayer;</li>
+                    <li>in Firefox, your asbplayer is <strong>asbplayer (Official)</strong>, version 1.15 or newer (see <a href="#what-you-need">What you need</a>);</li>
                     <li>no VPN or firewall on the PC or the phone is blocking it (pause it to test).</li>
                 </ul>
                 Quick test: open the address in a browser tab on the PC. If it says &ldquo;Yomabi is
                 receiving cards&rdquo;, the connection works.
+            </li>
+            <li id="ts-website-firefox">
+                <strong>&ldquo;NetworkError when attempting to fetch resource.&rdquo; on the asbplayer
+                website (app.asbplayer.dev) in Firefox, while Yomitan works:</strong> Firefox doesn't let
+                a secure website (<code>https://</code>) reach a plain <code>http://</code> address on
+                your network. asbplayer on streaming sites isn't affected. To allow it:
+                <ul>
+                    <li>open <code>about:config</code> in a new tab and accept the warning;</li>
+                    <li>search for <code>dom.securecontext.allowlist</code>;</li>
+                    <li>set it to the phone's address without <code>http://</code> and the port, for example <code>192.168.1.23</code>;</li>
+                    <li>reload the asbplayer website.</li>
+                </ul>
+                If the phone's address changes, change it here too, or keep it the same (see
+                <a href="#address-changes">The address can change</a>). Or play video files from your
+                PC in Chrome, Brave or Edge.
+            </li>
+            <li>
+                <strong>&ldquo;Anki error: model was not found&rdquo; in Yomitan's pop-up:</strong> a tab
+                in <strong>Configure Anki flashcards&hellip;</strong> still names your Anki note type.
+                See <a href="#other-card-tabs">Other tabs</a>.
+            </li>
+            <li>
+                <strong>Very long meanings on cards from Yomitan:</strong> set the Meaning field to
+                <code>{glossary-first-brief}</code> (see <a href="#meaning-field">Step 2</a>).
             </li>
             <li><strong>The browser asks about access to devices on your local network:</strong> click <strong>Allow</strong>.</li>
             <li><strong>Yomabi shows no address (&ldquo;Not on Wi-Fi&rdquo;):</strong> connect the phone to the same Wi-Fi as the PC.</li>
@@ -526,7 +592,7 @@
         </div>
 
         <footer>
-            <p>Checked with Yomitan 26.11.25 and asbplayer 1.24.0 (December 2026). Labels may differ slightly in other versions.</p>
+            <p>Checked with Yomitan 26.11.25 and asbplayer 1.24.0 in Chromium 147, and Yomitan 26.11.25 and asbplayer 1.25.0 in Firefox 145 (December 2026). Labels may differ slightly in other versions.</p>
             <p><a href="index.html">Yomabi Support</a> &middot; &copy; 2026 Yomabi. All rights reserved.</p>
         </footer>
     </div>
