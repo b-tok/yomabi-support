@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yomabi - Cards from PC</title>
+    <title>Yomabi - PC Sync</title>
     <meta name="description" content="How to send flashcards from Yomitan and asbplayer on your computer to Yomabi on your Android phone.">
     <style>
         :root {
@@ -240,7 +240,7 @@
         <a class="back" href="index.html">&larr; Yomabi Support</a>
 
         <header>
-            <h1>Cards from PC</h1>
+            <h1>PC Sync</h1>
             <p>Send flashcards from Yomitan and asbplayer on your computer straight to Yomabi on your Android phone</p>
         </header>
 
@@ -295,13 +295,21 @@
         </ul>
         <p>
             You can also use just one of the two. You set this up once. Afterwards you only switch
-            receiving on in Yomabi when you sit down at your PC to watch or read Japanese.
+            PC Sync on when you sit down at your PC to watch or read Japanese.
         </p>
 
         <h2 id="yomabi">Step 1: Switch it on in Yomabi</h2>
         <ol>
-            <li>In Yomabi, open <strong>Settings &rarr; Anki Integration &rarr; Cards from PC</strong>.</li>
-            <li>Turn on <strong>Receive cards</strong>. If Yomabi asks to show notifications, tap <strong>Allow</strong>.</li>
+            <li>
+                In Yomabi, open the <strong>Learn</strong> tab and tap <strong>PC Sync</strong> below
+                your decks. (In earlier test versions: Settings &rarr; Anki Integration &rarr; Cards
+                from PC.)
+            </li>
+            <li>
+                Turn on <strong>PC Sync</strong>. If Yomabi asks to show notifications, tap
+                <strong>Allow</strong>. If Android offers to add the <strong>PC Sync</strong> tile to
+                Quick Settings, add it: next time you can switch PC Sync on from there.
+            </li>
             <li>
                 Under <strong>Address for Yomitan and asbplayer</strong> you see an address like
                 <code>http://192.168.1.23:8765</code>. You'll type it into both tools on your PC (or tap
@@ -313,7 +321,7 @@
             </li>
         </ol>
         <figure>
-            <a href="images/receive-cards/yomabi-receive-on.webp"><img src="images/receive-cards/yomabi-receive-on.webp" width="360" height="572" alt="Yomabi's Cards from PC screen with Receive cards switched on: the address http://192.168.1.23:8765, its port 8765 in the Port field at the end, with a Copy button, and under Status, Yomitan and asbplayer both Connected" loading="lazy"></a>
+            <a href="images/receive-cards/yomabi-receive-on.webp"><img src="images/receive-cards/yomabi-receive-on.webp" width="360" height="572" alt="Yomabi's PC Sync screen, switched on: the address http://192.168.1.23:8765, its port 8765 in the Port field at the end, with a Copy button, and under Status, Yomitan and asbplayer both Connected" loading="lazy"></a>
         </figure>
 
         <h2 id="yomitan">Step 2: Set up Yomitan</h2>
@@ -410,9 +418,8 @@
         <h2 id="using-it">Making cards</h2>
         <ol>
             <li>
-                <strong>Phone:</strong> switch receiving on. After the first time, there's a switch right
-                next to <strong>Cards from PC</strong> in Settings &rarr; Anki Integration. You can lock
-                the phone and put it away.
+                <strong>Phone:</strong> switch PC Sync on, with the <strong>PC Sync</strong> tile in
+                Quick Settings or the switch in Yomabi. You can lock the phone and put it away.
             </li>
             <li>
                 <strong>PC:</strong> play a video with Japanese subtitles in asbplayer. For video files
@@ -461,8 +468,8 @@
         <ul>
             <li>
                 <strong>Switching off:</strong> tap <strong>Stop</strong> in the notification, or use the
-                switch in Yomabi. Receiving also stops by itself after 2 hours without use, and on
-                Android 15 and newer after 6 hours. Tap the notification to continue.
+                tile or the switch in Yomabi. PC Sync also stops by itself after 2 hours without use, and
+                on Android 15 and newer after 6 hours. Tap the notification to switch it back on.
             </li>
             <li id="address-changes">
                 <strong>The address can change</strong>, for example after your router restarts. Yomabi
@@ -487,7 +494,7 @@
             tools that know a key. At home you don't need it.
         </p>
         <ol>
-            <li><strong>Yomabi:</strong> on the Cards from PC screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Copy the key.</li>
+            <li><strong>Yomabi:</strong> on the PC Sync screen, open <strong>Advanced</strong> and turn on <strong>Require a key</strong>. Copy the key.</li>
             <li>
                 <strong>Yomitan:</strong> turn on <strong>Advanced</strong> at the bottom of the settings
                 menu. In the section called Anki, enter the key in <strong>API key</strong>.
@@ -500,7 +507,7 @@
         </ol>
         <p>If Status in Yomabi says <strong>Wrong or missing key</strong> for a tool, copy the key from Yomabi into that tool again.</p>
         <figure>
-            <a href="images/receive-cards/yomabi-key.webp"><img src="images/receive-cards/yomabi-key.webp" width="360" height="244" alt="Yomabi, Cards from PC, Advanced (Key for shared Wi-Fi) unfolded: Require a key switched on, the Key field with k7pr-m4xa-t9we and a copy button, and the note: Enter it as the API key in Yomitan and in asbplayer" loading="lazy"></a>
+            <a href="images/receive-cards/yomabi-key.webp"><img src="images/receive-cards/yomabi-key.webp" width="360" height="244" alt="Yomabi, PC Sync, Advanced (Key for shared Wi-Fi) unfolded: Require a key switched on, the Key field with k7pr-m4xa-t9we and a copy button, and the note: Enter it as the API key in Yomitan and in asbplayer" loading="lazy"></a>
             <figcaption>Yomabi: Advanced &rarr; Require a key.</figcaption>
         </figure>
         <figure>
@@ -520,15 +527,15 @@
                 Yomitan's add button is missing:</strong> the tool can't reach the phone.
                 Check that:
                 <ul>
-                    <li>receiving is on in Yomabi;</li>
+                    <li>PC Sync is on in Yomabi;</li>
                     <li id="ts-wifi">the phone and the PC are on the same Wi-Fi (not a guest Wi-Fi, not mobile data);</li>
                     <li>the address is exactly what Yomabi shows now, with <code>http://</code> and the port;</li>
                     <li>you reloaded Yomitan's settings page, or clicked &#8635; in asbplayer;</li>
                     <li>in Firefox, your asbplayer is <strong>asbplayer (Official)</strong>, version 1.15 or newer (see <a href="#what-you-need">What you need</a>);</li>
                     <li>no VPN or firewall on the PC or the phone is blocking it (pause it to test).</li>
                 </ul>
-                Quick test: open the address in a browser tab on the PC. If it says &ldquo;Yomabi is
-                receiving cards&rdquo;, the connection works.
+                Quick test: open the address in a browser tab on the PC. If it says &ldquo;PC Sync is
+                on in Yomabi&rdquo;, the connection works.
             </li>
             <li id="ts-website-firefox">
                 <strong>&ldquo;NetworkError when attempting to fetch resource.&rdquo; on the asbplayer
@@ -561,8 +568,8 @@
                 moved to another port. Put the new address into both tools.
             </li>
             <li id="battery">
-                <strong>Receiving stops while the phone is locked, or &ldquo;Receiving stopped
-                unexpectedly&rdquo;:</strong> on Yomabi's Cards from PC screen, tap <strong>Battery
+                <strong>PC Sync stops while the phone is locked, or &ldquo;PC Sync stopped
+                unexpectedly&rdquo;:</strong> on Yomabi's PC Sync screen, tap <strong>Battery
                 use</strong> and choose <strong>App battery usage &rarr; Unrestricted</strong>. Some
                 phones need more:
                 <ul>
@@ -587,7 +594,7 @@
         <div class="contact-card">
             <p>Email us with what you see, your phone model and your browser:</p>
             <p class="email">
-                <a href="mailto:b-tok-contact@proton.me?subject=Yomabi%20Receive%20cards%20from%20PC">b-tok-contact@proton.me</a>
+                <a href="mailto:b-tok-contact@proton.me?subject=Yomabi%20PC%20Sync">b-tok-contact@proton.me</a>
             </p>
         </div>
 
