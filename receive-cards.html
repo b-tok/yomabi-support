@@ -269,7 +269,8 @@
         <h2 id="what-you-need">What you need</h2>
         <ul>
             <li><strong>Yomabi on an Android phone.</strong> This feature isn't available on iPhone yet.</li>
-            <li><strong>The phone and the PC on the same Wi-Fi.</strong> A guest Wi-Fi usually doesn't work.</li>
+            <li><strong>The phone and the PC on the same Wi-Fi.</strong> A guest Wi-Fi usually doesn't work.
+                Without Wi-Fi, turn on the phone's hotspot and connect the PC to it.</li>
             <li>
                 <strong>Chrome, Brave, Edge or Firefox on the PC.</strong> In Firefox, install
                 <a href="https://addons.mozilla.org/firefox/addon/asbplayer-language-learning/" target="_blank" rel="noopener">asbplayer (Official)</a>.
@@ -288,7 +289,7 @@
                 <a href="https://docs.asbplayer.dev/docs/getting-started/loading-subtitles" target="_blank" rel="noopener">Loading subtitles</a>.
             </li>
             <li id="tested-with">
-                <strong>Tested with</strong> Yomitan 26.11.25 and asbplayer 1.24.0 in Chromium 147, and
+                <strong>Tested with</strong> Yomitan 26.12.8 and asbplayer 1.25.0 in Chromium 147, and
                 Yomitan 26.11.25 and asbplayer 1.25.0 in Firefox 145 (December 2026). Newer versions
                 should work too; their labels may differ slightly from this page.
             </li>
@@ -297,13 +298,16 @@
             You can also use just one of the two. You set this up once. Afterwards you only switch
             PC Sync on when you sit down at your PC to watch or read Japanese.
         </p>
+        <p>
+            With asbplayer alone, you choose the word and Yomabi adds the reading and the meaning from
+            its own dictionary. Then skip step 2.
+        </p>
 
         <h2 id="yomabi">Step 1: Switch it on in Yomabi</h2>
         <ol>
             <li>
                 In Yomabi, open the <strong>Learn</strong> tab and tap <strong>PC Sync</strong> below
-                your decks. (In earlier test versions: Settings &rarr; Anki Integration &rarr; Cards
-                from PC.)
+                your decks.
             </li>
             <li>
                 Turn on <strong>PC Sync</strong>. If Yomabi asks to show notifications, tap
@@ -313,7 +317,8 @@
             <li>
                 Under <strong>Address for Yomitan and asbplayer</strong> you see an address like
                 <code>http://192.168.1.23:8765</code>. You'll type it into both tools on your PC (or tap
-                <strong>Copy</strong> and send it to yourself).
+                <strong>Copy</strong> and send it to yourself). With the phone's hotspot, it says
+                <strong>Address on this phone's hotspot</strong> instead.
             </li>
             <li>
                 Keep this screen open. Under <strong>Status</strong>, each tool changes from
@@ -330,7 +335,14 @@
             <a href="#yomitan-anki-users">these notes</a> first.
         </p>
         <ol>
-            <li>Click the Yomitan icon in the browser toolbar and open its <strong>Settings</strong>.</li>
+            <li>
+                If the tab <strong>Welcome to Yomitan!</strong> is open, close it. Otherwise you can't
+                choose the <strong>Model</strong> in step 6.
+            </li>
+            <li>
+                Click the Yomitan icon in the browser toolbar. If you don't see it, click the puzzle icon
+                first. Then click the gear (<strong>Settings</strong>).
+            </li>
             <li>In Yomitan's settings, go to the section called <strong>Anki</strong> and turn on <strong>Enable Anki integration</strong>.</li>
             <li>In <strong>AnkiConnect server address</strong>, replace <code>http://127.0.0.1:8765</code> with the address from Yomabi.</li>
             <li>Reload the page (<kbd>F5</kbd>). It should now say <strong>Connection status: Connected</strong>.</li>
@@ -339,12 +351,11 @@
             <a href="images/receive-cards/yomitan-anki.webp"><img src="images/receive-cards/yomitan-anki.webp" width="688" height="342" alt="Yomitan settings, Anki section: Enable Anki integration is on, Connection status: Connected, AnkiConnect server address http://192.168.1.23:8765" loading="lazy"></a>
             <figcaption>Yomitan's settings, section Anki.</figcaption>
         </figure>
-        <ol start="5">
+        <ol start="6">
             <li>Click <strong>Configure Anki flashcards&hellip;</strong>. On the <strong>Expression</strong> tab:
                 <ul>
                     <li><strong>Deck</strong>: pick a Yomabi deck. For a new deck, create it in Yomabi first, then reload this page.</li>
                     <li><strong>Model</strong>: pick <strong>Yomabi</strong>.</li>
-                    <li>Leave <strong>Name</strong>, <strong>Dictionary Type</strong> (<strong>Term</strong>) and <strong>Button</strong> as they are.</li>
                 </ul>
             </li>
             <li>Yomitan fills in the fields by itself. Leave the empty ones as they are.</li>
@@ -375,7 +386,8 @@
                 <strong>Other tabs</strong> next to Expression, such as <strong>Reading</strong> or
                 <strong>Kanji</strong>: if they still name your Anki note type, Yomitan's pop-up shows
                 &ldquo;Anki error: model was not found&rdquo;. On each of these tabs, pick
-                <strong>Yomabi</strong> as well, or click <strong>Delete Format</strong>.
+                <strong>Yomabi</strong> as well, or click <strong>Delete Format</strong>. This button only
+                shows once you turn on <strong>Advanced</strong> at the bottom of Yomitan's settings menu.
             </li>
         </ul>
         <p>
@@ -385,14 +397,17 @@
 
         <h2 id="asbplayer">Step 3: Set up asbplayer</h2>
         <ol>
-            <li>Click the asbplayer icon in the browser toolbar to open its settings, and open the tab called <strong>ANKI</strong>.</li>
+            <li>
+                Click the asbplayer icon in the browser toolbar. If you don't see it, click the puzzle icon
+                first. In the settings that open, go to the tab called <strong>ANKI</strong>.
+            </li>
             <li>
                 In <strong>Anki Connect URL</strong>, replace <code>http://127.0.0.1:8765</code> with the
                 address from Yomabi. Then click <strong>&#8635;</strong> at the end of the field.
             </li>
             <li>
                 <strong>Deck</strong>: pick <strong>the same deck as in Yomitan</strong>. Otherwise your
-                words and their sentences end up in different decks.
+                words and their sentences end up in different decks. Without Yomitan, pick any Yomabi deck.
             </li>
             <li><strong>Note Type</strong>: pick <strong>Yomabi</strong>.</li>
             <li>Pick the fields from their &#9662; menus:
@@ -428,10 +443,16 @@
                 In Firefox, the website needs one setting first: see
                 <a href="#ts-website-firefox">&ldquo;NetworkError&rdquo; on the asbplayer website</a>.
             </li>
+        </ol>
+
+        <h3 id="both-tools">With Yomitan and asbplayer</h3>
+        <ol start="3">
             <li>
                 <strong>Yomitan:</strong> hold <kbd>Shift</kbd> over a word and click the green add
                 button. The card is saved in Yomabi with the word, reading, meaning, pitch accent and
                 sentence. Yomitan sends the word's audio if you've set up audio in Yomitan.
+                If Yomitan leaves the meaning or the pitch accent empty, Yomabi adds it from its own
+                dictionary.
             </li>
         </ol>
         <figure>
@@ -443,7 +464,8 @@
                 <strong>asbplayer:</strong> press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (Ctrl on
                 a Mac too). After a few seconds the <strong>Anki Export</strong> dialog opens. Click
                 <strong>Update Last Card</strong>: the line, a screenshot and the audio clip are added
-                to the card you just made.
+                to the card you just made. Or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>: it does
+                the same without opening the dialog.
             </li>
         </ol>
         <figure>
@@ -452,17 +474,82 @@
         </figure>
         <p>The dialog's other buttons:</p>
         <ul>
-            <li><strong>Export</strong>: a new card from asbplayer alone, with the line, screenshot and audio, plus any word and meaning you type in.</li>
+            <li><strong>Export</strong>: a new card from asbplayer alone, with the line, screenshot and audio, plus any word and meaning you type in. See <a href="#asbplayer-alone">With asbplayer alone</a>.</li>
             <li>
                 <strong>Open in Anki</strong>: sends a draft to the phone. Tap the notification to check
                 each draft and tap <strong>Create Card</strong>, or tap <strong>Save all</strong>.
-                Swiping the notification away deletes the drafts.
+                Swiping the notification away deletes the drafts. If one of them
+                came from <a href="#asbplayer-alone">Export card</a>, nothing is deleted: they stay on the
+                PC Sync screen, under <strong>Cards added</strong>.
             </li>
         </ul>
         <figure>
             <a href="images/receive-cards/yomabi-drafts-notification.webp"><img src="images/receive-cards/yomabi-drafts-notification.webp" width="350" height="357" alt="Yomabi notification: 2 drafts waiting · 明日. From asbplayer. Tap to edit. Swipe away to delete them. Below it the latest draft's screenshot with the subtitle 明日は雨が降るらしい。 and a Save all button" loading="lazy"></a>
             <figcaption>The drafts notification, opened.</figcaption>
         </figure>
+
+        <h3 id="asbplayer-alone">With asbplayer alone</h3>
+        <p>You don't need Yomitan for this. There are two ways:</p>
+        <ul>
+            <li>
+                <strong>You type the word:</strong> press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>, type the
+                word into <strong>Word</strong> and click <strong>Export</strong>. You can type it as
+                you hear it, for example 食べました. Yomabi adds the reading, meaning and pitch accent.
+            </li>
+        </ul>
+        <figure>
+            <a href="images/receive-cards/asbplayer-dialog-word.webp"><img src="images/receive-cards/asbplayer-dialog-word.webp" width="592" height="484" alt="asbplayer's Anki Export dialog: the sentence 昨日、この店でケーキを食べました。, Definition empty, 食べました typed into Word, below it No notes found, and the buttons Open in Anki, Update Last Card and Export" loading="lazy"></a>
+            <figcaption>Only the word is typed in (some rows cut out). &ldquo;No notes found&rdquo; is normal.</figcaption>
+        </figure>
+        <ul>
+            <li>
+                <strong>You choose the word later:</strong> press your key for <strong>Export card</strong>
+                (see below). No window opens. The line, screenshot and
+                audio wait on the phone as a draft. Tap the notification, tap the word you want to
+                learn in the sentence, then tap <strong>Create Card</strong>.
+            </li>
+        </ul>
+        <figure>
+            <a href="images/receive-cards/yomabi-choose-word.webp"><img src="images/receive-cards/yomabi-choose-word.webp" width="360" height="662" alt="Yomabi, Draft 1 of 1, not saved yet: the sentence 明日は雨だから傘がいる。, below it Tap the word you want to learn, and the Create Card button" loading="lazy"></a>
+            <figcaption>The draft on the phone: tap the word you want to learn (some rows cut out).</figcaption>
+        </figure>
+        <p>
+            If a word has more than one match in the dictionary, such as 家 (いえ or うち), Yomabi
+            doesn't guess. Open the card and pick the right one.
+        </p>
+        <p id="export-card-key">asbplayer's shortcut <strong>Export card</strong> has no key at first. Set one once.</p>
+        <p>In Chrome, Brave or Edge:</p>
+        <ol>
+            <li>Open <code>chrome://extensions/shortcuts</code> in a new tab.</li>
+            <li>Under asbplayer, find &ldquo;Export card directly to Anki, bypassing dialog.&rdquo;</li>
+            <li>Click the pencil next to it and press the keys you want, for example <kbd>Alt</kbd>+<kbd>X</kbd>.</li>
+        </ol>
+        <figure>
+            <a href="images/receive-cards/chrome-shortcuts.webp"><img src="images/receive-cards/chrome-shortcuts.webp" width="438" height="383" alt="chrome://extensions/shortcuts, asbplayer: the line Export card directly to Anki, bypassing dialog. has the key Alt + X, with a pencil next to it" loading="lazy"></a>
+            <figcaption>Chrome's shortcut page. Here the key is Alt+X.</figcaption>
+        </figure>
+        <p>In Firefox:</p>
+        <ol>
+            <li>Open <code>about:addons</code> in a new tab. Click the gear at the top and choose <strong>Manage Extension Shortcuts</strong>.</li>
+            <li>Under asbplayer, click <strong>Show 3 More</strong> and find &ldquo;Export card directly to Anki, bypassing dialog.&rdquo;</li>
+        </ol>
+        <figure>
+            <a href="images/receive-cards/firefox-shortcuts-closed.webp"><img src="images/receive-cards/firefox-shortcuts-closed.webp" width="436" height="324" alt="Firefox, Manage Extension Shortcuts, asbplayer: the button Show 3 More at the end of the list" loading="lazy"></a>
+            <figcaption>Firefox: &ldquo;Show 3 More&rdquo; is at the end of asbplayer's list (some rows cut out).</figcaption>
+        </figure>
+        <ol start="3">
+            <li>Click the field next to it and press the keys you want, for example <kbd>Alt</kbd>+<kbd>X</kbd>.</li>
+        </ol>
+        <figure>
+            <a href="images/receive-cards/firefox-shortcuts.webp"><img src="images/receive-cards/firefox-shortcuts.webp" width="436" height="479" alt="Firefox, Manage Extension Shortcuts, asbplayer after Show 3 More: the line Export card directly to Anki, bypassing dialog. has the key Alt+X" loading="lazy"></a>
+            <figcaption>Firefox after &ldquo;Show 3 More&rdquo; (some rows cut out). Here the key is Alt+X.</figcaption>
+        </figure>
+        <p>
+            More help: asbplayer's own guide,
+            <a href="https://docs.asbplayer.dev/docs/guides/mining-in-depth" target="_blank" rel="noopener">Mining in-depth</a>,
+            and Mozilla's
+            <a href="https://support.mozilla.org/kb/manage-extension-shortcuts-firefox" target="_blank" rel="noopener">Manage extension shortcuts in Firefox</a>.
+        </p>
 
         <h2 id="good-to-know">Good to know</h2>
         <ul>
@@ -553,6 +640,11 @@
                 PC in Chrome, Brave or Edge.
             </li>
             <li>
+                <strong>Yomitan's Model jumps back to empty:</strong> close the tab
+                <strong>Welcome to Yomitan!</strong> and pick <strong>Yomabi</strong> again. Yomitan opens
+                this tab by itself when the browser starts.
+            </li>
+            <li>
                 <strong>&ldquo;Anki error: model was not found&rdquo; in Yomitan's pop-up:</strong> a tab
                 in <strong>Configure Anki flashcards&hellip;</strong> still names your Anki note type.
                 See <a href="#other-card-tabs">Other tabs</a>.
@@ -562,7 +654,7 @@
                 <code>{glossary-first-brief}</code> (see <a href="#meaning-field">Step 2</a>).
             </li>
             <li><strong>The browser asks about access to devices on your local network:</strong> click <strong>Allow</strong>.</li>
-            <li><strong>Yomabi shows no address (&ldquo;Not on Wi-Fi&rdquo;):</strong> connect the phone to the same Wi-Fi as the PC.</li>
+            <li><strong>Yomabi shows no address (&ldquo;Not on Wi-Fi&rdquo;):</strong> connect the phone to the same Wi-Fi as the PC. With the phone's hotspot, turn the hotspot on and wait a minute.</li>
             <li>
                 <strong>&ldquo;Port 8765 is used by another app on this phone&rdquo;:</strong> Yomabi
                 moved to another port. Put the new address into both tools.
@@ -578,11 +670,14 @@
                     <li><strong>Other phones:</strong> see <a href="https://dontkillmyapp.com/" target="_blank" rel="noopener">dontkillmyapp.com</a>.</li>
                 </ul>
             </li>
-            <li><strong>&ldquo;Could not find note to update&rdquo; (asbplayer):</strong> add the word with Yomitan first, or use Export.</li>
-            <li><strong>Yomitan shows an error with &ldquo;duplicate&rdquo;:</strong> this word with this sentence is already in the deck.</li>
+            <li><strong>&ldquo;Could not find note to update&rdquo; (asbplayer):</strong> add the word with Yomitan first, or use Export. If your last card is still a draft on the phone, finish it first. If you deleted it, make a new one.</li>
+            <li><strong>Nothing happens when you press your key for Export card:</strong> check it on your browser's shortcut page (see <a href="#export-card-key">With asbplayer alone</a>), then reload the page with the video. More help: asbplayer's
+                <a href="https://docs.asbplayer.dev/docs/common-issues#keyboard-shortcuts-arent-working" target="_blank" rel="noopener">Keyboard shortcuts aren't working</a>.</li>
+            <li><strong>&ldquo;100 cards without a word are waiting in Yomabi. Add their words first.&rdquo; (asbplayer):</strong> on Yomabi's PC Sync screen, open <strong>Cards added</strong> and add the words, or discard drafts you don't want.</li>
+            <li><strong>Yomitan or asbplayer shows an error with &ldquo;duplicate&rdquo;:</strong> this word with this sentence is already in the deck.</li>
             <li>
-                <strong>&ldquo;Yomabi can't show drafts: notifications are off on the phone. Use
-                Export.&rdquo;:</strong> turn on Yomabi's notifications in Android's settings, or use Export.
+                <strong>&ldquo;Yomabi can't show drafts: notifications are off on the phone.&rdquo;:</strong>
+                on Yomabi's PC Sync screen, tap <strong>Turn on</strong>. Or type the word and use Export.
             </li>
             <li>
                 <strong>&ldquo;Anki changed during status build&rdquo; (asbplayer):</strong> turn off
@@ -599,7 +694,7 @@
         </div>
 
         <footer>
-            <p>Checked with Yomitan 26.11.25 and asbplayer 1.24.0 in Chromium 147, and Yomitan 26.11.25 and asbplayer 1.25.0 in Firefox 145 (December 2026). Labels may differ slightly in other versions.</p>
+            <p>Checked with Yomitan 26.12.8 and asbplayer 1.25.0 in Chromium 147, and Yomitan 26.11.25 and asbplayer 1.25.0 in Firefox 145 (December 2026). Labels may differ slightly in other versions.</p>
             <p><a href="index.html">Yomabi Support</a> &middot; &copy; 2026 Yomabi. All rights reserved.</p>
         </footer>
     </div>
